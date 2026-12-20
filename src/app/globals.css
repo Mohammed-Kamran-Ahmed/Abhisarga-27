@@ -1,0 +1,483 @@
+/* @import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+} */
+
+/*
+  Abhisarga 2027: globals.css (Tailwind v4, no tailwind.config)
+  Owner: D2 (foundation). Others request changes via a small PR.
+  Rule: no raw hex values in feature code. Use the tokens below.
+
+  Fonts: load with next/font in the root layout and expose these variables:
+    Rozha_One     -> variable: "--font-rozha"
+    DM_Sans       -> variable: "--font-dm-sans"
+    Courier_Prime -> variable: "--font-courier-prime"
+  Add all three variable classes to <html>.
+*/
+
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* 1. Design tokens                                                    */
+/* ------------------------------------------------------------------ */
+
+/* "static" keeps every variable in the output, so GSAP/JS can read them. */
+@theme static {
+  /* Colours: reset Tailwind's palette so only brand tokens exist */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-paper: #ebcf9f; /* main background */
+  --color-paper-light: #f3d8ad; /* cards and hero */
+  --color-cream: #f8efd8; /* text on dark and maroon */
+  --color-ink: #24170f; /* body text on paper */
+  --color-brown: #5a3a24; /* secondary text on paper */
+  --color-maroon: #7a1212; /* headings, primary buttons, marquee */
+  --color-crimson: #b3152b; /* marquee highlight, fills behind cream */
+  --color-gold: #e3a92b; /* bulbs, accents on dark or maroon ONLY */
+  --color-theatre: #120c0a; /* dark sections */
+
+  /* Fonts */
+  --font-heading: var(--font-rozha), "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-accent: var(--font-courier-prime), "Courier New", monospace;
+
+  /* Type scale (fluid) */
+  --text-display: clamp(3rem, 1.5rem + 7vw, 7rem);
+  --text-display--line-height: 1;
+  --text-h1: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  --text-h1--line-height: 1.1;
+  --text-h2: clamp(1.75rem, 1.25rem + 1.8vw, 2.75rem);
+  --text-h2--line-height: 1.2;
+  --text-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --text-body--line-height: 1.6;
+
+  /* Spacing: 4px base, so 1=4, 2=8, 3=12, 4=16, 6=24, 8=32, 12=48, 16=64, 24=96 */
+  --spacing: 4px;
+
+  /* Radius: 0, 2, 6, 999 */
+  --radius-*: initial;
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-full: 999px;
+
+  /* Breakpoints */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-rise: rise 500ms var(--ease-out) both;
+  --animate-flicker-in: flicker-in 250ms ease-out both;
+  --animate-bulb-glow: bulb-glow 2.4s ease-in-out infinite alternate;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* One gentle projector flicker on route change, under 300ms, no strobing */
+  @keyframes flicker-in {
+    0% {
+      opacity: 0;
+    }
+    60% {
+      opacity: 0.85;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  /* Slow bulb breathing, far below the 3 flashes per second limit */
+  @keyframes bulb-glow {
+    from {
+      opacity: 0.75;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* Non-colour tokens that Tailwind has no namespace for */
+:root {
+  --dur-fast: 100ms;
+  --dur-base: 180ms;
+  --dur-slow: 280ms;
+  --dur-slower: 500ms;
+
+  --lift: -4px; /* hover lift */
+  --img-zoom: 1.03; /* hover image scale */
+  --stagger: 60ms; /* reveal stagger, max six items */
+
+  --max-width: 1200px;
+  --nav-height: 64px;
+
+  /* Z-index scale */
+  --z-nav: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-transition: 60;
+  --z-grain: 70;
+
+  /* Surface-aware colours, overridden by the .surface-* classes below */
+  --heading-color: var(--color-maroon);
+  --focus-color: var(--color-maroon);
+
+  color-scheme: light;
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Base styles                                                      */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--nav-height) + 16px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    min-height: 100dvh;
+  }
+
+  /* Rozha One has a single weight: never fake bold */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-synthesis: none;
+    color: var(--heading-color);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+  }
+  h2 {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+  }
+  h3 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--color-maroon);
+    text-underline-offset: 3px;
+  }
+
+  small,
+  .text-muted {
+    color: var(--color-brown);
+  }
+
+  ::selection {
+    background: var(--color-maroon);
+    color: var(--color-cream);
+  }
+
+  img,
+  video,
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Visible keyboard focus: maroon on paper, gold on dark */
+  :focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 3px;
+  }
+
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+
+  /* Film grain overlay: decorative, never blocks clicks */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-grain);
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: multiply;
+    background-size: 160px 160px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Surfaces                                                         */
+/* ------------------------------------------------------------------ */
+
+/* Calm reading surface (default) */
+@utility surface-paper {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  --heading-color: var(--color-maroon);
+  --focus-color: var(--color-maroon);
+}
+
+@utility surface-paper-light {
+  background-color: var(--color-paper-light);
+  color: var(--color-ink);
+  --heading-color: var(--color-maroon);
+  --focus-color: var(--color-maroon);
+}
+
+/* Dark theatre sections (hackathon, story scenes) */
+@utility surface-theatre {
+  background-color: var(--color-theatre);
+  color: var(--color-cream);
+  --heading-color: var(--color-cream);
+  --focus-color: var(--color-gold);
+
+  & a {
+    color: var(--color-gold);
+  }
+}
+
+/* Maroon marquee boards and bands */
+@utility surface-maroon {
+  background-color: var(--color-maroon);
+  color: var(--color-cream);
+  --heading-color: var(--color-cream);
+  --focus-color: var(--color-gold);
+
+  & a {
+    color: var(--color-cream);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. Layout helpers                                                   */
+/* ------------------------------------------------------------------ */
+
+@utility container-page {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: calc(var(--spacing) * 4);
+
+  @media (min-width: 768px) {
+    padding-inline: calc(var(--spacing) * 6);
+  }
+}
+
+/* Comfortable reading width for text blocks */
+@utility measure {
+  max-width: 68ch;
+}
+
+/* Stacking tokens as utilities */
+@utility z-nav {
+  z-index: var(--z-nav);
+}
+@utility z-overlay {
+  z-index: var(--z-overlay);
+}
+@utility z-modal {
+  z-index: var(--z-modal);
+}
+@utility z-transition {
+  z-index: var(--z-transition);
+}
+
+/* Accent text for dates and tickets */
+@utility font-ticket {
+  font-family: var(--font-accent);
+  letter-spacing: 0.02em;
+}
+
+/* Skip link: always visible, per the plan */
+@utility skip-link {
+  position: fixed;
+  top: calc(var(--spacing) * 2);
+  left: calc(var(--spacing) * 2);
+  z-index: calc(var(--z-nav) + 1);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+  background-color: var(--color-maroon);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. Cinema motifs                                                    */
+/* ------------------------------------------------------------------ */
+
+/* Row of marquee bulbs. Put on a maroon board, e.g. a 12px-tall div. */
+@utility marquee-bulbs {
+  height: 12px;
+  background-image: radial-gradient(
+    circle,
+    var(--color-gold) 0 3px,
+    transparent 4px
+  );
+  background-size: 24px 12px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* Optional slow glow for bulbs (disabled under reduced motion below) */
+@utility bulbs-glow {
+  animation: var(--animate-bulb-glow);
+}
+
+/* Sprocket holes for film strips (top or bottom edge) */
+@utility film-holes {
+  height: 14px;
+  background-color: var(--color-theatre);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-cream) 0 12px,
+    transparent 12px 28px
+  );
+  background-size: 100% 6px;
+  background-repeat: no-repeat;
+  background-position: 0 4px;
+}
+
+/* Stamp-edged card (stat cards) */
+@utility stamp-card {
+  background-color: var(--color-paper-light);
+  color: var(--color-ink);
+  border-radius: var(--radius-sm);
+  outline: 2px dashed var(--color-maroon);
+  outline-offset: -8px;
+  box-shadow: 0 1px 0 var(--color-brown);
+}
+
+/* Perforated divider for ticket stubs */
+@utility perforation {
+  border: 0;
+  border-top: 2px dashed currentColor;
+  opacity: 0.5;
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. Motion helpers                                                   */
+/* ------------------------------------------------------------------ */
+
+/* Section fade-and-rise, once. Stagger with style="--i: 0..5". */
+@utility reveal {
+  animation: var(--animate-rise);
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+@utility animate-flicker-in {
+  animation: var(--animate-flicker-in);
+}
+
+/* Hover lift (4px), pointer devices only */
+@utility hover-lift {
+  transition: transform var(--dur-base) var(--ease-out);
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(var(--lift));
+    }
+  }
+}
+
+/* Image zoom to 1.03 inside a clipping frame */
+@utility img-zoom {
+  overflow: hidden;
+
+  & img {
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    &:hover img {
+      transform: scale(var(--img-zoom));
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 7. Reduced motion: stop scroll effects, transitions and loops       */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
