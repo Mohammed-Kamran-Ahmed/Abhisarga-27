@@ -1,3 +1,5 @@
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Courier_Prime, Rozha_One } from "next/font/google";
 import "./globals.css";
@@ -70,13 +72,13 @@ export default function RootLayout({
           Skip to content
         </a>
 
-        {/* TODO (D2 foundation): <Navbar /> goes here */}
+        <Navbar />
 
         <main id="main" tabIndex={-1}>
           {children}
         </main>
 
-        {/* TODO (D2 foundation): <Footer /> goes here */}
+        <Footer />
       </body>
     </html>
   );

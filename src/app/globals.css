@@ -25,6 +25,8 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 } */
 
+
+
 /*
   Abhisarga 2027: globals.css (Tailwind v4, no tailwind.config)
   Owner: D2 (foundation). Others request changes via a small PR.
@@ -357,7 +359,7 @@ body {
 /* Skip link: always visible, per the plan */
 @utility skip-link {
   position: fixed;
-  top: calc(var(--spacing) * 2);
+  top: calc(var(--nav-height) + var(--spacing) * 2);
   left: calc(var(--spacing) * 2);
   z-index: calc(var(--z-nav) + 1);
   padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
