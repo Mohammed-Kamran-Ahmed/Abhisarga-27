@@ -15,12 +15,12 @@ type Variant = "primary" | "secondary" | "gold";
 
 const base =
   "inline-flex min-h-11 items-center justify-center rounded-sm px-6 py-2 " +
-  "font-sans text-base font-medium no-underline hover-lift";
+  "font-sans text-base font-semibold no-underline hover-lift";
 
 const variants: Record<Variant, string> = {
   primary: "bg-maroon text-cream",
   secondary: "border-2 border-maroon bg-transparent text-maroon",
-  gold: "bg-gold text-ink",
+  gold: "bg-gold text-theatre",
 };
 
 type Shared = {
@@ -46,17 +46,25 @@ export function Button(props: AsLink | AsButton) {
   if ("href" in rest && rest.href !== undefined) {
     const { href, ...anchorProps } = rest as Omit<AsLink, keyof Shared>;
     const external = /^https?:\/\//.test(href);
-    return external ? (
-      <a
-        href={href}
-        className={classes}
-        target="_blank"
-        rel="noopener noreferrer"
-        {...anchorProps}
-      >
-        {children}
-      </a>
-    ) : (
+
+    // External links and same-page jumps (#section) use a plain <a>, so the
+    // browser handles them itself. Only real page changes use next/link.
+    if (external || href.startsWith("#")) {
+      return (
+        <a
+          href={href}
+          className={classes}
+          {...(external
+            ? { target: "_blank", rel: "noopener noreferrer" }
+            : {})}
+          {...anchorProps}
+        >
+          {children}
+        </a>
+      );
+    }
+
+    return (
       <Link href={href} className={classes} {...anchorProps}>
         {children}
       </Link>

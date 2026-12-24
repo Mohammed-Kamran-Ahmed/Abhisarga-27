@@ -46,13 +46,17 @@ export function MobileMenu() {
           <nav aria-label="Main menu">
             <ul className="flex flex-col gap-4 font-heading text-h2">
               <li>
-                <NavLink href="/" onClick={close}>
+                <NavLink href="/" onClick={close} className="text-cream">
                   Home
                 </NavLink>
               </li>
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <NavLink href={link.href} onClick={close}>
+                  <NavLink
+                    href={link.href}
+                    onClick={close}
+                    className="text-cream"
+                  >
                     {link.label}
                   </NavLink>
                 </li>
