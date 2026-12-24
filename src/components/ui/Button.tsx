@@ -47,9 +47,9 @@ export function Button(props: AsLink | AsButton) {
     const { href, ...anchorProps } = rest as Omit<AsLink, keyof Shared>;
     const external = /^https?:\/\//.test(href);
 
-    // External links and same-page jumps (#section) use a plain <a>, so the
+    // External links, mailto links and same-page jumps (#section) use a plain <a>, so the
     // browser handles them itself. Only real page changes use next/link.
-    if (external || href.startsWith("#")) {
+    if (external || href.startsWith("#") || href.startsWith("mailto:")) {
       return (
         <a
           href={href}
