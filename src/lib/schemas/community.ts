@@ -49,3 +49,17 @@ export type Member = z.infer<typeof Member>;
 export type FAQ = z.infer<typeof FAQ>;
 export type ArchiveEdition = z.infer<typeof ArchiveEdition>;
 export type ArchivePhoto = z.infer<typeof ArchivePhoto>;
+
+/** Guest talk speakers, shown on the home page credits and the About page. */
+export const Guest = z.object({
+  ...sampleFlag,
+  id: Slug,
+  name: z.string(),
+  title: z.string(),
+  edition: z.number(),
+  photo: Img.optional(),
+  order: z.number(),
+});
+
+export type Guest = z.infer<typeof Guest>;
+export type GuestInput = z.input<typeof Guest>;
