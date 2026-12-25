@@ -15,7 +15,7 @@ export function Footer() {
   const links = [...navLinks, ...footerExtraLinks];
 
   return (
-    <footer className="surface-theatre mt-16">
+    <footer className="surface-theatre">
       <div className="film-holes" aria-hidden="true" />
 
       <div className="container-page grid gap-10 py-12 md:grid-cols-3">
