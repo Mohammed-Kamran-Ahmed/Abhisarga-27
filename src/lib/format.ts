@@ -33,3 +33,8 @@ const FEST_DAYS: Record<1 | 2 | 3, string> = {
 export function formatDay(day: 1 | 2 | 3 | null): string {
   return day ? `Day ${day}, ${FEST_DAYS[day]}` : "Day to be announced";
 }
+
+/** 1 -> "11 March 2027". */
+export function festDate(day: 1 | 2 | 3): string {
+  return FEST_DAYS[day];
+}
