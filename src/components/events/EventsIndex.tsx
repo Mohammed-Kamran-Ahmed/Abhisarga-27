@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EventExplorer } from "@/components/events/EventExplorer";
+import { EventTimeline } from "@/components/events/EventTimeline";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { MarqueeHeading } from "@/components/ui/MarqueeHeading";
@@ -9,7 +10,8 @@ import type { Track } from "@/lib/schemas/event";
 
 /*
   EventsIndex: shared body of /events, /events/tech and /events/non-tech.
-  A server component; only EventExplorer is a client island.
+  A server component; EventExplorer and DayTabs are the client islands.
+  The three-day timeline appears on /events only.
 */
 
 const copy: Record<"all" | Track, { title: string; intro: string }> = {
@@ -66,7 +68,14 @@ export async function EventsIndex({ track }: { track?: Track }) {
       </nav>
 
       {events.length > 0 ? (
-        <EventExplorer events={events} />
+        <>
+          <EventExplorer events={events} />
+          {!track ? (
+            <div className="mt-6">
+              <EventTimeline events={events} />
+            </div>
+          ) : null}
+        </>
       ) : (
         <EmptyState
           title="The lineup is coming soon"
