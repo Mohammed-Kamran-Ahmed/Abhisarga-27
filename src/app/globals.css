@@ -467,6 +467,30 @@ body {
   }
 }
 
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-track-reverse {
+  animation-direction: reverse;
+  animation-duration: 34s;
+}
+
+.marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
 /* ------------------------------------------------------------------ */
 /* 7. Reduced motion: stop scroll effects, transitions and loops       */
 /* ------------------------------------------------------------------ */

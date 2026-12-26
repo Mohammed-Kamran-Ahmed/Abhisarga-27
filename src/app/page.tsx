@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { StoryCanvasLoader } from "@/components/story/three/StoryCanvasLoader";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { MarqueeHeading } from "@/components/ui/MarqueeHeading";
@@ -5,15 +7,17 @@ import { StampStat } from "@/components/ui/StampStat";
 import { TicketCard } from "@/components/ui/TicketCard";
 
 /*
-  TEMPORARY theme test page. Replace with the real home page (story scenes)
-  later. Delete this file's content once the theme looks right.
+  Home page with D2's gated 3D story layer mounted behind the HTML sections.
+  D1 will replace the placeholder sections with the six HTML story scenes.
 */
 
 export default function ThemeTestPage() {
   return (
-    <>
-      {/* 1. Paper surface: heading, text, buttons */}
-      <section className="container-page flex flex-col gap-8 py-16">
+    <div className="relative">
+      <StoryCanvasLoader />
+      <div className="relative z-10">
+        {/* 1. Paper surface: heading, text, buttons */}
+        <section className="container-page flex flex-col gap-8 py-16">
         <MarqueeHeading as="h1" glow>
           Abhisarga 2027
         </MarqueeHeading>
@@ -93,7 +97,7 @@ export default function ThemeTestPage() {
             <Button href="/" variant="gold">
               Hackathons
             </Button>
-            <a href="/">A link on dark</a>
+            <Link href="/">A link on dark</Link>
           </div>
         </div>
         <div className="film-holes" aria-hidden="true" />
@@ -114,6 +118,7 @@ export default function ThemeTestPage() {
         </div>
         <div className="marquee-bulbs" aria-hidden="true" />
       </section>
-    </>
+      </div>
+    </div>
   );
 }
