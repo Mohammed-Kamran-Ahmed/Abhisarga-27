@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw story clips (big, not for git)
+/media-src
+/.tmp-check/

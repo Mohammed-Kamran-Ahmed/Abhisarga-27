@@ -38,6 +38,7 @@ body {
 */
 
 @import "tailwindcss";
+@import "../styles/cinema.css";
 
 /* ------------------------------------------------------------------ */
 /* 1. Design tokens                                                    */

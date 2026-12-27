@@ -11,7 +11,7 @@ import { MobileMenu } from "./MobileMenu";
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-maroon/25 bg-paper/95 backdrop-blur-xs">
+    <header className="site-header sticky top-0 z-30 border-b-2 border-maroon/25 bg-paper/95 backdrop-blur-xs">
       <div className="container-page flex min-h-16 items-center justify-between gap-4 py-2">
         <Link
           href="/"
