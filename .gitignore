@@ -43,3 +43,5 @@ next-env.d.ts
 # raw story clips (big, not for git)
 /media-src
 /.tmp-check/
+/public/media/story/story-desktop.mp4
+/public/media/story/story-mobile.mp4

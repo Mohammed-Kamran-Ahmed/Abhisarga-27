@@ -43,7 +43,7 @@ if (!ffmpeg) throw new Error("ffmpeg-static did not provide an ffmpeg executable
 mkdirSync(outputDir, { recursive: true });
 const sourcePaths = sourceClips.map(([, filename]) => path.join(sourceDir, filename));
 for (const file of sourcePaths) if (!existsSync(file)) throw new Error(`Missing story source clip: ${path.relative(root, file)}`);
-const outputPaths = ["story-desktop.mp4", "story-mobile.mp4", "timeline.json", ...Array.from({ length: 6 }, (_, index) => `poster-${index + 1}.webp`)].map((name) => path.join(outputDir, name));
+const outputPaths = ["timeline.json", ...Array.from({ length: 6 }, (_, index) => `poster-${index + 1}.webp`)].map((name) => path.join(outputDir, name));
 if (outputPaths.every(existsSync) && !process.argv.includes("--force")) {
   const newestSource = Math.max(...sourcePaths.map((file) => statSync(file).mtimeMs));
   const oldestOutput = Math.min(...outputPaths.map((file) => statSync(file).mtimeMs));
@@ -79,7 +79,7 @@ try {
     clip.duration = end - (TRIM_START[clip.id] ?? 0);
   }
   const trimFilter = (id) => (TRIM_START[id] || TRIM_END[id]) ? `trim=${TRIM_START[id] ? `start=${TRIM_START[id]}` : ""}${TRIM_START[id] && TRIM_END[id] ? ":" : ""}${TRIM_END[id] ? `end=${TRIM_END[id]}` : ""},` : "";
-  const desktop = path.join(outputDir, "story-desktop.mp4");
+  const desktop = path.join(tempDir, "story-desktop.mp4");
   const inputs = clips.flatMap(({ file }) => ["-i", file]);
   const prep = clips.map((clip, i) => `[${i}:v]${trimFilter(clip.id)}scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=24,format=yuv420p,setpts=PTS-STARTPTS[v${i}]`);
   const fades = [];
@@ -106,12 +106,6 @@ try {
   const frameFiles = readdirSync(framesDir).filter((name) => /^f\d{4}\.webp$/.test(name)).sort();
   if (!frameFiles.length) throw new Error("Story frame extraction produced no frames.");
   const frameBytes = frameFiles.reduce((sum, name) => sum + statSync(path.join(framesDir, name)).size, 0);
-  run([
-    "-y", "-hide_banner", "-loglevel", "error", "-i", desktop,
-    "-vf", "scale=854:-2", "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-g", "8", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
-    path.join(outputDir, "story-mobile.mp4"),
-  ], "mobile story encode");
-
   const posterSources = [
     [0, clips[0], 0.5], [1, clips[2], 0.5], [2, clips[2], 0.92],
     [3, clips[4], 0.5], [4, clips[4], 0.92], [5, clips[6], 0.5],
