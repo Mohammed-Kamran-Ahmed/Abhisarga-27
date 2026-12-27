@@ -1,0 +1,68 @@
+{
+  "total": 22.38,
+  "frames": {
+    "count": 335,
+    "fps": 15,
+    "width": 960,
+    "height": 540,
+    "pattern": "/media/story/frames/f{0000}.webp"
+  },
+  "clips": [
+    {
+      "id": "projector",
+      "scene": 1,
+      "start": 0,
+      "end": 3.78,
+      "startFrame": 1,
+      "endFrame": 58
+    },
+    {
+      "id": "bridgeA",
+      "scene": 1,
+      "start": 3.78,
+      "end": 7.31,
+      "startFrame": 58,
+      "endFrame": 111
+    },
+    {
+      "id": "filmstrip",
+      "scene": 2,
+      "start": 7.31,
+      "end": 10.84,
+      "startFrame": 111,
+      "endFrame": 164
+    },
+    {
+      "id": "bridgeB",
+      "scene": 2,
+      "start": 10.84,
+      "end": 14.37,
+      "startFrame": 164,
+      "endFrame": 217
+    },
+    {
+      "id": "reel",
+      "scene": 4,
+      "start": 14.37,
+      "end": 17.9,
+      "startFrame": 217,
+      "endFrame": 270
+    },
+    {
+      "id": "bridgeC",
+      "scene": 4,
+      "start": 17.9,
+      "end": 20.4,
+      "startFrame": 270,
+      "endFrame": 307
+    },
+    {
+      "id": "marquee",
+      "scene": 6,
+      "start": 20.4,
+      "end": 22.38,
+      "startFrame": 307,
+      "endFrame": 335
+    }
+  ]
+}
