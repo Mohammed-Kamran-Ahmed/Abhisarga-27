@@ -1,13 +1,8 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/Button";
+import { NavLink } from "@/components/layout/NavLink";
 import { MobileMenu } from "./MobileMenu";
-
-/*
-  Navbar. Owner: D2 (foundation).
-  Desktop: full bar with wordmark, links, and Sponsor CTA.
-  Tablet & Mobile (< 1024px): Menu button opening MobileMenu.
-*/
 
 export function Navbar() {
   return (
@@ -15,23 +10,21 @@ export function Navbar() {
       <div className="container-page flex min-h-16 items-center justify-between gap-4 py-2">
         <Link
           href="/"
+          aria-label="Abhisarga 2027, home"
           className="font-heading text-2xl tracking-tight text-maroon no-underline"
         >
           {siteConfig.name}
         </Link>
 
-        <nav
-          aria-label="Primary"
-          className="hidden items-center gap-6 lg:flex"
-        >
+        <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex">
           {siteConfig.navLinks.map((item) => (
-            <Link
+            <NavLink
               key={item.href}
               href={item.href}
-              className="font-sans text-base font-medium text-ink no-underline transition-colors hover:text-maroon"
+              className="font-sans text-sm font-medium text-ink hover:text-maroon"
             >
               {item.label}
-            </Link>
+            </NavLink>
           ))}
         </nav>
 

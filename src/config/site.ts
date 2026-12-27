@@ -13,11 +13,13 @@ export const siteConfig = {
   sponsorEmail: "abhisarga.sponsorship@iiits.in",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   navLinks: [
+    { label: "About", href: "/about" },
     { label: "Events", href: "/events" },
     { label: "Hackathon", href: "/hackathon" },
-    { label: "Sponsors", href: "/sponsors" },
     { label: "Archive", href: "/archive" },
-    { label: "About", href: "/about" },
+    { label: "Sponsors", href: "/sponsors" },
+    { label: "Merch", href: "/merch" },
+    { label: "Members", href: "/members" },
   ],
   footerLinks: [
     { label: "Events", href: "/events" },
@@ -27,7 +29,7 @@ export const siteConfig = {
     { label: "Archive", href: "/archive" },
     { label: "About", href: "/about" },
     { label: "Merch", href: "/merch" },
-    { label: "Team", href: "/members" },
+    { label: "Members", href: "/members" },
     { label: "FAQ", href: "/faq" },
   ],
 } as const;
