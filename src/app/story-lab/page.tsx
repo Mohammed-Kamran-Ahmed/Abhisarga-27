@@ -16,6 +16,7 @@ const scenes = [
 export default function StoryLabPage() {
   if (process.env.NODE_ENV === "production") notFound();
   return <>
+    <h1 className="sr-only">Abhisarga 2027 story film</h1>
     <div id="story" className="story-lab">
       {scenes.map(([title, copy], index) => <section key={title} data-scene={index + 1} className={`${storySectionClass} story-lab-scene`}>
         <div className="story-lab-copy container-page">

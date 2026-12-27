@@ -290,7 +290,10 @@ export default function SequenceLayer({ onFailure }: SequenceLayerProps) {
       const layerB = blend > 0 ? nearestLoaded(crossfadeFrame) : null;
       if (frame !== lastDrawnFrame || cacheVersion !== lastDrawnVersion || Math.round(blend * 6) !== lastDrawnBlend) {
         const bounds = canvas.getBoundingClientRect();
-        context.fillStyle = getComputedStyle(canvas).backgroundColor || "#090807";
+        const theatreColor = getComputedStyle(document.documentElement)
+          .getPropertyValue("--color-theatre")
+          .trim();
+        context.fillStyle = theatreColor || getComputedStyle(canvas).backgroundColor || "black";
         context.fillRect(0, 0, bounds.width, bounds.height);
         if (layerA) drawFrame(layerA.image);
         if (layerB) drawFrame(layerB.image, blend);
