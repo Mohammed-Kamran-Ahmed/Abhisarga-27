@@ -1,3 +1,4 @@
+import { HomeFaq } from "@/components/faq/HomeFaq";
 import StoryFilm from "@/components/story/film/StoryFilm";
 import { storySectionClass } from "@/components/story/film/constants";
 import { FinaleSponsor } from "@/components/story/film/ScenesSixOverlay";
@@ -8,6 +9,10 @@ import { Scene4Blockbuster } from "@/components/story/Scene4Blockbuster";
 import { Scene5Credits } from "@/components/story/Scene5Credits";
 import { Button } from "@/components/ui/Button";
 
+/*
+  Home page: the cinema story (six server-rendered scenes with the scroll film
+  behind them, see docs/story-contract.md), then the five featured FAQs.
+*/
 const scene = `${storySectionClass} story-lab-scene`;
 
 export default function HomePage() {
@@ -40,6 +45,8 @@ export default function HomePage() {
         <p className="measure">11–13 March 2027 at IIIT Sri City.</p>
         <Button href="/sponsors/call">Sponsor Abhisarga</Button>
       </section>
+
+      <HomeFaq />
     </>
   );
 }

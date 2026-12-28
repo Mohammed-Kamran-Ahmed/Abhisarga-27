@@ -341,8 +341,11 @@
   font-size: 0.875rem;
   border-radius: var(--radius-sm);
   text-decoration: none;
+  /* Hidden above the screen until a keyboard user tabs to it (from dev, #12). */
+  transform: translateY(-300%);
 
   &:focus-visible {
+    transform: none;
     outline: 2px solid var(--color-gold);
     outline-offset: 2px;
   }
