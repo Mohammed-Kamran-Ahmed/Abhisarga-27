@@ -454,3 +454,13 @@
     scroll-behavior: auto !important;
   }
 }
+
+@utility skip-link {
+  /* keep your existing lines, and add: */
+  transform: translateY(-300%);
+
+  &:focus-visible {
+    transform: none;
+    /* keep the existing outline lines */
+  }
+}
