@@ -19,11 +19,7 @@ const frames: Frame[] = [
 
 export function Scene2Flashback() {
   return (
-    <section
-      id="scene-flashback"
-      aria-labelledby="scene-flashback-title"
-      className="container-page flex flex-col gap-10 py-20"
-    >
+    <div className="container-page flex flex-col gap-10 py-20">
       <MarqueeHeading id="scene-flashback-title">
         Flashback to 2026
       </MarqueeHeading>
@@ -40,6 +36,6 @@ export function Scene2Flashback() {
       <div className="flex justify-center">
         <Button href="/archive">Open the archive</Button>
       </div>
-    </section>
+    </div>
   );
 }

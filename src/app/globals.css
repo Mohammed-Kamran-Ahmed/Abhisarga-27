@@ -11,6 +11,7 @@
 */
 
 @import "tailwindcss";
+@import "../styles/cinema.css";
 
 /* ------------------------------------------------------------------ */
 /* 1. Design tokens                                                    */
@@ -340,8 +341,11 @@
   font-size: 0.875rem;
   border-radius: var(--radius-sm);
   text-decoration: none;
+  /* Hidden above the screen until a keyboard user tabs to it (from dev, #12). */
+  transform: translateY(-300%);
 
   &:focus-visible {
+    transform: none;
     outline: 2px solid var(--color-gold);
     outline-offset: 2px;
   }
@@ -440,6 +444,30 @@
   }
 }
 
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-track-reverse {
+  animation-direction: reverse;
+  animation-duration: 34s;
+}
+
+.marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
 /* ------------------------------------------------------------------ */
 /* 7. Reduced motion: stop scroll effects, transitions and loops       */
 /* ------------------------------------------------------------------ */
@@ -452,15 +480,5 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-@utility skip-link {
-  /* keep your existing lines, and add: */
-  transform: translateY(-300%);
-
-  &:focus-visible {
-    transform: none;
-    /* keep the existing outline lines */
   }
 }

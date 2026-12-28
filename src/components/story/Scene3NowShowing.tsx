@@ -27,11 +27,7 @@ export async function Scene3NowShowing() {
   );
 
   return (
-    <section
-      id="now-showing"
-      aria-labelledby="now-showing-title"
-      className="container-page flex flex-col gap-10 py-20"
-    >
+    <div className="container-page flex flex-col gap-10 py-20">
       <MarqueeHeading id="now-showing-title">Now showing</MarqueeHeading>
 
       <div className="grid gap-6 md:grid-cols-2">
@@ -58,6 +54,6 @@ export async function Scene3NowShowing() {
       <div className="flex justify-center">
         <Button href="/events">See events</Button>
       </div>
-    </section>
+    </div>
   );
 }

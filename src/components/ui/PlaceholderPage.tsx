@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { MarqueeHeading } from "@/components/ui/MarqueeHeading";
 
@@ -19,6 +20,9 @@ export function PlaceholderPage({
 }: Props) {
   return (
     <div className="container-page flex min-h-[60dvh] flex-col items-center justify-center gap-8 py-16 text-center">
+      <div className="rounded-sm bg-paper-light p-2" aria-hidden="true">
+        <Image src="/media/phoenix-still.webp" alt="" width={160} height={160} className="h-40 w-40 object-contain" />
+      </div>
       <MarqueeHeading as="h1">{title}</MarqueeHeading>
       <p className="measure text-body">{message}</p>
       <Button href={action.href}>{action.label}</Button>

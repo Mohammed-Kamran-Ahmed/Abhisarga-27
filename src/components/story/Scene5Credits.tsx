@@ -14,11 +14,7 @@ export async function Scene5Credits() {
   const guests = await getGuests(2026);
 
   return (
-    <section
-      id="scene-credits"
-      aria-labelledby="scene-credits-title"
-      className="surface-theatre"
-    >
+    <div>
       <div className="container-page flex flex-col items-center gap-14 py-20 text-center">
         <MarqueeHeading id="scene-credits-title" className="w-full">
           Guests and sponsors
@@ -55,6 +51,6 @@ export async function Scene5Credits() {
           </Button>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

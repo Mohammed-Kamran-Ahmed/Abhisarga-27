@@ -16,11 +16,7 @@ export async function Scene4Blockbuster() {
   ]);
 
   return (
-    <section
-      id="scene-blockbuster"
-      aria-labelledby="scene-blockbuster-title"
-      className="surface-theatre relative isolate overflow-hidden"
-    >
+    <div className="relative isolate overflow-hidden">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,var(--color-brown),transparent_60%)] opacity-40"
@@ -86,6 +82,6 @@ export async function Scene4Blockbuster() {
           </Button>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

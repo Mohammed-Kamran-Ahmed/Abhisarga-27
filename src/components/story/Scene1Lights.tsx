@@ -9,11 +9,7 @@ import { Button } from "@/components/ui/Button";
 
 export function Scene1Lights() {
   return (
-    <section
-      id="scene-lights"
-      aria-labelledby="scene-lights-title"
-      className="surface-theatre relative isolate overflow-hidden"
-    >
+    <div className="relative isolate overflow-hidden">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-full w-full max-w-4xl bg-gradient-to-b from-cream to-transparent opacity-20 [clip-path:polygon(44%_0,56%_0,100%_100%,0_100%)]"
@@ -36,6 +32,6 @@ export function Scene1Lights() {
           Watch Absolute Cinema
         </Button>
       </div>
-    </section>
+    </div>
   );
 }
