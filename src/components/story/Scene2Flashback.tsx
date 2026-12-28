@@ -1,23 +1,18 @@
-import { FilmStrip, type Frame } from "@/components/cinema/FilmStrip";
+import { BentoGallery } from "@/components/cinema/BentoGallery";
 import { Button } from "@/components/ui/Button";
 import { MarqueeHeading } from "@/components/ui/MarqueeHeading";
-import { StampStat } from "@/components/ui/StampStat";
+import { getPhotos } from "@/lib/repo/archive";
 
 /*
-  Scene 2, "Flashback '26": film strip of last year's photos and the reach
-  figures. Replace the placeholder frames with real '26 photos.
-  TODO: confirm the figures with the organising team before any sponsor demo.
+  Scene 2, "Flashback '26": a bento grid of last year's photos, no scrolling.
+  Photos come from the archive data, so the real '26 photos appear here
+  automatically once they are added there. The reach figures live on /about
+  and /archive/2026 instead of repeating here.
 */
 
-const frames: Frame[] = [
-  { label: "Photo from Abhisarga 2026: coming soon" },
-  { label: "Photo from Abhisarga 2026: coming soon 2" },
-  { label: "Photo from Abhisarga 2026: coming soon 3" },
-  { label: "Photo from Abhisarga 2026: coming soon 4" },
-  { label: "Photo from Abhisarga 2026: coming soon 5" },
-];
+export async function Scene2Flashback() {
+  const photos = await getPhotos(2026);
 
-export function Scene2Flashback() {
   return (
     <section
       id="scene-flashback"
@@ -28,14 +23,7 @@ export function Scene2Flashback() {
         Flashback to 2026
       </MarqueeHeading>
 
-      <FilmStrip frames={frames} label="Photos from Abhisarga 2026" />
-
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <StampStat value="3500+" label="Registrations" />
-        <StampStat value="3000+" label="Footfalls" />
-        <StampStat value="70+" label="Institutes" />
-        <StampStat value="₹8+ lakh" label="Prizes" />
-      </div>
+      <BentoGallery photos={photos} />
 
       <div className="flex justify-center">
         <Button href="/archive">Open the archive</Button>
