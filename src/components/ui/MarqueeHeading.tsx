@@ -8,6 +8,8 @@ import { cx } from "@/lib/cx";
 
 type Props = {
   as?: "h1" | "h2" | "h3";
+  /** Lets a section point at its heading with aria-labelledby. */
+  id?: string;
   children: React.ReactNode;
   /** Slow bulb glow. Off by default; always disabled under reduced motion. */
   glow?: boolean;
@@ -16,6 +18,7 @@ type Props = {
 
 export function MarqueeHeading({
   as: Tag = "h2",
+  id,
   children,
   glow = false,
   className,
@@ -30,7 +33,9 @@ export function MarqueeHeading({
       )}
     >
       <div className={bulbs} aria-hidden="true" />
-      <Tag className="py-4 text-center">{children}</Tag>
+      <Tag id={id} className="py-4 text-center">
+        {children}
+      </Tag>
       <div className={bulbs} aria-hidden="true" />
     </div>
   );
