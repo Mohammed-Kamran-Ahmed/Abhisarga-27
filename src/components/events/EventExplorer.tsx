@@ -138,10 +138,10 @@ export function EventExplorer({ events }: { events: Event[] }) {
                 category={event.category}
                 summary={event.summary}
                 href={`/events/${event.slug}`}
-                image={event.poster}
                 day={event.day}
                 startTime={event.startTime ? formatTime(event.startTime) : null}
                 venue={event.venue}
+                prizePool={event.prizePool}
                 className="h-full"
               />
             </li>

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { MarqueeHeading } from "@/components/ui/MarqueeHeading";
-import { formatDay, formatTime } from "@/lib/format";
+import { formatDay, formatRupees, formatTime } from "@/lib/format";
 import { getEventBySlug, getEventSlugs } from "@/lib/repo/events";
 
 /*
@@ -53,6 +53,12 @@ export default async function EventPage({ params }: Props) {
         : "Time to be announced",
     },
     { label: "Venue", value: event.venue ?? "Venue to be announced" },
+    {
+      label: "Prize pool",
+      value: event.prizePool
+        ? formatRupees(event.prizePool)
+        : "Prizes to be announced",
+    },
   ];
 
   return (

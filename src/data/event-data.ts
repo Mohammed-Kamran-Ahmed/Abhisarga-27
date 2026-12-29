@@ -1,11 +1,11 @@
 import type { EventInput } from "@/lib/schemas/event";
 
 /*
-  src/data/event-data.ts
+  src/data/events.ts
   SAMPLE events (sample: true). Hidden in production, so the site shows
   "Coming soon" until real events are added. Replace with real records
   when the event list is final. Never add registration links that are not real.
-  Times are 24-hour "HH:MM".
+  Times are 24-hour "HH:MM". prizePool is in rupees; these values are placeholders.
 */
 
 export const events: EventInput[] = [
@@ -21,6 +21,7 @@ export const events: EventInput[] = [
     day: 1,
     startTime: "10:00",
     venue: "Main Auditorium",
+    prizePool: 15000,
     rules: ["Placeholder rule one.", "Placeholder rule two."],
     status: "upcoming",
     registrationUrl: null,
@@ -37,6 +38,7 @@ export const events: EventInput[] = [
     day: 2,
     startTime: "11:30",
     venue: "ECE Lab",
+    prizePool: 10000,
     rules: ["Placeholder rule."],
     status: "upcoming",
     registrationUrl: null,
@@ -53,6 +55,7 @@ export const events: EventInput[] = [
     day: null,
     startTime: null,
     venue: null,
+    prizePool: null,
     rules: [],
     status: "tba",
     registrationUrl: null,
@@ -69,6 +72,7 @@ export const events: EventInput[] = [
     day: 3,
     startTime: "09:30",
     venue: "Seminar Hall",
+    prizePool: 5000,
     rules: ["Placeholder rule."],
     status: "closed",
     registrationUrl: null,
@@ -85,6 +89,7 @@ export const events: EventInput[] = [
     day: 2,
     startTime: "17:00",
     venue: "Open Air Stage",
+    prizePool: 20000,
     rules: ["Placeholder rule one.", "Placeholder rule two."],
     status: "upcoming",
     registrationUrl: null,
@@ -101,6 +106,7 @@ export const events: EventInput[] = [
     day: 3,
     startTime: "18:30",
     venue: "Open Air Stage",
+    prizePool: 8000,
     rules: [],
     status: "upcoming",
     registrationUrl: null,
@@ -117,6 +123,7 @@ export const events: EventInput[] = [
     day: null,
     startTime: null,
     venue: null,
+    prizePool: null,
     rules: [],
     status: "tba",
     registrationUrl: null,
@@ -133,6 +140,7 @@ export const events: EventInput[] = [
     day: 1,
     startTime: "15:00",
     venue: "Seminar Hall",
+    prizePool: 5000,
     rules: ["Placeholder rule."],
     status: "upcoming",
     registrationUrl: null,

@@ -32,6 +32,8 @@ export const Event = z.object({
     .regex(/^([01]\d|2[0-3]):[0-5]\d$/)
     .nullable(),
   venue: z.string().nullable(),
+  /** Prize pool in rupees (e.g. 10000). null means not announced yet. */
+  prizePool: z.number().nullable().default(null),
   rules: z.array(z.string()),
   poster: Img.optional(),
   status: Status,

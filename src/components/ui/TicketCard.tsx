@@ -1,11 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
-import type { Img } from "@/lib/schemas/common";
 import { cx } from "@/lib/cx";
+import { formatRupees } from "@/lib/format";
 
 /*
-  TicketCard: an event poster with a ticket stub underneath.
-  Takes plain props (not tied to the Event schema) so D1 maps data in.
+  TicketCard: an event ticket with a category strip, the event summary,
+  and a stub with day, time, venue and prize pool. No poster image, so
+  cards stay short. Takes plain props (not tied to the Event schema).
   Missing details show "to be announced" instead of empty gaps.
 */
 
@@ -14,10 +14,10 @@ type Props = {
   category: string;
   summary: string;
   href: string;
-  image?: Img;
   day?: 1 | 2 | 3 | null;
   startTime?: string | null;
   venue?: string | null;
+  prizePool?: number | null;
   className?: string;
 };
 
@@ -26,10 +26,10 @@ export function TicketCard({
   category,
   summary,
   href,
-  image,
   day,
   startTime,
   venue,
+  prizePool,
   className,
 }: Props) {
   return (
@@ -42,27 +42,11 @@ export function TicketCard({
         className,
       )}
     >
-      <div className="img-zoom relative aspect-[3/4] w-full">
-        {image ? (
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover"
-          />
-        ) : (
-          <div
-            className="flex h-full items-center justify-center bg-crimson p-6 text-center font-heading text-h2 text-cream"
-            aria-hidden="true"
-          >
-            {category}
-          </div>
-        )}
-      </div>
+      <p className="bg-crimson px-5 py-2 font-ticket text-sm uppercase tracking-widest text-cream">
+        {category}
+      </p>
 
       <div className="flex flex-1 flex-col gap-2 p-5">
-        <p className="font-ticket text-sm text-brown">{category}</p>
         <h3 className="text-2xl">
           {/* Stretched link: the whole card is clickable */}
           <Link
@@ -78,15 +62,30 @@ export function TicketCard({
       <hr className="perforation mx-5" />
 
       <dl className="grid gap-1 p-5 font-ticket text-sm">
-        <div className="flex gap-2">
+        <div>
+          <dt className="sr-only">Prize pool</dt>
+          <dd>
+            {prizePool ? (
+              <>
+                <span className="font-heading text-xl text-maroon">
+                  {formatRupees(prizePool)}
+                </span>{" "}
+                prize pool
+              </>
+            ) : (
+              "Prizes to be announced"
+            )}
+          </dd>
+        </div>
+        <div>
           <dt className="sr-only">Day</dt>
           <dd>{day ? `Day ${day}` : "Day to be announced"}</dd>
         </div>
-        <div className="flex gap-2">
+        <div>
           <dt className="sr-only">Time</dt>
           <dd>{startTime ?? "Time to be announced"}</dd>
         </div>
-        <div className="flex gap-2">
+        <div>
           <dt className="sr-only">Venue</dt>
           <dd>{venue ?? "Venue to be announced"}</dd>
         </div>
