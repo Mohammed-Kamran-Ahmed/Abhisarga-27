@@ -1,3 +1,5 @@
+import type { Img } from "@/lib/schemas/common";
+
 /*
   src/data/media-data.ts
   Video assets. Leave null until the processed files are in public/media/.
@@ -18,3 +20,11 @@
 export const reelVideo: { src: string; poster: string } | null = null;
 
 export const heroVideo: { src: string; poster: string } | null = null;
+
+/** Image for the home page About section. Replace with a real campus or fest photo. */
+export const aboutImage: Img = {
+  src: "/media/placeholder-photo.svg",
+  alt: "Placeholder for a photo of IIIT Sri City",
+  width: 1200,
+  height: 900,
+};

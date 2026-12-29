@@ -6,7 +6,7 @@
 */
 
 export const navLinks = [
-  { label: "About", href: "/about" },
+  { label: "About", href: "/#about" },
   { label: "Events", href: "/events" },
   { label: "Hackathon", href: "/hackathon" },
   { label: "Archive", href: "/archive" },

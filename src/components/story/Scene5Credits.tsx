@@ -1,13 +1,14 @@
+import { GuestRow } from "@/components/about/GuestRow";
 import { Button } from "@/components/ui/Button";
 import { MarqueeHeading } from "@/components/ui/MarqueeHeading";
 import { contactEmail } from "@/config/nav";
 import { getGuests } from "@/lib/repo/guests";
 
 /*
-  Scene 5, "Guests and sponsors": end credits. Guests are real (brochure).
-  There is no sponsor data yet, so the sponsor block uses the plan's
-  "Credits still rolling" state. Never add mock-up logos here.
-  The scrolling credits effect comes later; this is the plain HTML version.
+  Scene 5, "Guests and sponsors": previous guest talks in a single row of
+  boxes, then the sponsor credits. There is no sponsor data yet, so the
+  sponsor block uses the plan's "Credits still rolling" state.
+  Never add mock-up logos here.
 */
 
 export async function Scene5Credits() {
@@ -24,21 +25,12 @@ export async function Scene5Credits() {
           Guests and sponsors
         </MarqueeHeading>
 
-        <div className="flex flex-col items-center gap-6">
+        <div className="flex w-full flex-col items-center gap-6">
           <p className="font-ticket text-sm tracking-widest text-gold">
-            GUEST TALKS, 2026
+            PREVIOUS GUEST TALKS
           </p>
           {guests.length > 0 ? (
-            <ul className="flex flex-col gap-6">
-              {guests.map((guest) => (
-                <li key={guest.id}>
-                  <p className="font-heading text-h2 text-cream">
-                    {guest.name}
-                  </p>
-                  <p className="text-base">{guest.title}</p>
-                </li>
-              ))}
-            </ul>
+            <GuestRow guests={guests} />
           ) : (
             <p>Guest details are coming soon.</p>
           )}
